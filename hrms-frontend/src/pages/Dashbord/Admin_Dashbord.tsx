@@ -170,7 +170,7 @@ const Admin_Dashbord = () => {
 
 
     return (
-        <>
+        <div className="dashboard">
             {
                 Annoncement?.length > 0 && (
                     <div className='white-box mb-1'>
@@ -223,7 +223,6 @@ const Admin_Dashbord = () => {
                             <div className="">
                                 <h2>Project Statistics</h2>
                             </div>
-                        </div>
                         {
                             projects?.map((item, index) => (
                                 <React.Fragment key={index}>
@@ -255,11 +254,11 @@ const Admin_Dashbord = () => {
                                 </React.Fragment>
                             ))
                         }
+                        </div>
 
                     </div>
 
 
-                </div>
 
                 <div className="admin-dashboard-right-side">
                     <div className="white-box task-statistics">
@@ -336,6 +335,8 @@ const Admin_Dashbord = () => {
 
                     </div>
                 </div>
+                </div>
+
             </section>
             <section className='white-box mt-1'>
 
@@ -449,7 +450,7 @@ const Admin_Dashbord = () => {
                     }
                 </div>
             </div>
-        </>
+        </div>
     )
 }
 
