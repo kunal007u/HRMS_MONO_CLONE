@@ -2,7 +2,7 @@ import React from 'react'
 import { FaBullhorn, FaUser } from "react-icons/fa";
 import { Accordion, AccordionDetails, AccordionSummary, Avatar, Button, Typography } from '@mui/material';
 import { FaChevronDown } from "react-icons/fa";
-// import { Line } from 'rc-progress';
+import { Line } from 'rc-progress';
 import { Field, Form, Formik } from 'formik';
 import FormikInput from '../../Shared/formik-fields/FormikInput';
 import CustomPieChart from '../../Shared/components/CustomPieChart';
@@ -239,7 +239,7 @@ const Admin_Dashbord = () => {
                                         <div className="progress-bar d-flex align-center gap-1 mt-2">
                                             <small className='text-muted d-flex justify-end'>{item.progress}%</small>
 
-                                            {/* <Line
+                                            <Line
                                                 percent={item.progress}
                                                 strokeWidth={2}
                                                 style={{ height: "7px" }}
@@ -248,7 +248,7 @@ const Admin_Dashbord = () => {
                                                         item.progress < 60 ? "#fac858" :
                                                             "#1abc9c"
                                                 }
-                                            /> */}
+                                            />
                                         </div>
                                     </div>
                                 </React.Fragment>
