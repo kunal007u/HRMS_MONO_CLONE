@@ -37,6 +37,13 @@ const router = createBrowserRouter([
                             })),
                     },
                     {
+                        path: Routing.EmployeeDashboard,
+                        lazy: () =>
+                            import("../pages/Dashbord/EmployeeDashboard").then((module) => ({
+                                Component: module.default,
+                            })),
+                    },
+                    {
                         path: Routing.AllEmployee,
                         lazy: () =>
                             import("../pages/Employee/All-Employee").then((module) => ({
