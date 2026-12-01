@@ -32,7 +32,7 @@ const router = createBrowserRouter([
                     {
                         path: Routing.AdminDashboard,
                         lazy: () =>
-                            import("../pages/Admin_Dashbord/Admin_Dashbord").then((module) => ({
+                            import("../pages/Dashbord/Admin_Dashbord").then((module) => ({
                                 Component: module.default,
                             })),
                     },
