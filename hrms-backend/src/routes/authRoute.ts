@@ -9,4 +9,5 @@ const router = Router();
 router.get("/readPermission", [verifyToken], readPermission);
 router.post("/employeeLogin", employeeLogin);
 
+
 export default router;

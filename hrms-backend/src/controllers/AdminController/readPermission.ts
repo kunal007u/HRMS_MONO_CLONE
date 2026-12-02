@@ -10,6 +10,7 @@ interface MenuRoute {
     priority: number;
     parentRouteId: string | null;
     path: string | null;
+    canRead: boolean;
 }
 
 export const readPermission = async (req: any, res: any) => {
@@ -29,7 +30,13 @@ export const readPermission = async (req: any, res: any) => {
     } else {
         const permission = await Permissions.findAll({
             where: { roleId: id, canRead: true },
-            attributes: ['canRead'],
+            attributes: [
+                "routeId",
+                "canRead",
+                "canCreate",
+                "canUpdate",
+                "canDelete",
+            ],
             include: [{
                 model: Route,
                 where: { isActive: constants.ACTIVE },
@@ -48,6 +55,10 @@ export const readPermission = async (req: any, res: any) => {
                     priority: route.priority,
                     childRoute: buildTree(routes, route.id),
                     path: route.path,
+                    canRead: permission.find((perm: any) => perm.getDataValue("routeId") === route.id)?.getDataValue("canRead") ?? false,
+                    canCreate: permission.find((perm: any) => perm.getDataValue("routeId") === route.id)?.getDataValue("canCreate") ?? false,
+                    canUpdate: permission.find((perm: any) => perm.getDataValue("routeId") === route.id)?.getDataValue("canUpdate") ?? false,
+                    canDelete: permission.find((perm: any) => perm.getDataValue("routeId") === route.id)?.getDataValue("canDelete") ?? false,
                 }));
         };
 
