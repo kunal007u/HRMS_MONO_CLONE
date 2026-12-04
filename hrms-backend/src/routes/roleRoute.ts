@@ -1,0 +1,10 @@
+import { verifyToken } from "../middlewares/auth.js";
+import RoleController from "../controllers/RoleController/index.js";
+import { Router } from "express";
+
+const router = Router();
+
+router.get("/getAllRoles", [verifyToken], RoleController.getAllRoles);
+router.post('/deleteRole/:id', [verifyToken],  RoleController.deleteRole);
+
+export default router;

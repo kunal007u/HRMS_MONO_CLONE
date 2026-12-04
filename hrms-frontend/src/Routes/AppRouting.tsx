@@ -56,6 +56,13 @@ const router = createBrowserRouter([
                             import("../pages/Employee/PersonalDetails").then((module) => ({
                                 Component: module.default,
                             })),
+                    },
+                    {
+                        path: Routing.RoutePermission,
+                        lazy: () =>
+                            import("../pages/HR/RoutePermission/Role").then((module) => ({
+                                Component: module.default,
+                            })),
                     }
                 ],
             

@@ -14,7 +14,7 @@ import messages from '../../../Shared/constants/messages';
 // import { Modules } from '../../../Shared/enums';
 import FormikCheckBox from '../../../Shared/formik-fields/FormikCheckBox';
 import FormikInput from '../../../Shared/formik-fields/FormikInput';
-import { getModulePermission } from '../../../utils/commanFunctions';
+// import { getModulePermission } from '../../../utils/commanFunctions';
 import "./role.css";
 
 type ParamsType = {

@@ -22,7 +22,5 @@ export const Routing = {
         `${PATH_PREFIX}/employee/holidays`,
 
     RoutePermission:
-        `${PATH_PREFIX}/route-permission`,
-
-   
+        `${PATH_PREFIX}/hr/roles/all-roles`,
 };
