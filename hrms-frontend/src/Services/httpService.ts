@@ -5,6 +5,7 @@ import messages from "../Shared/messages";
 import { camelizeKeys } from "../Utils/commanFunctions";
 import type { IApplicationState } from "../Store/state/app-state";
 import store from "../Store/store";
+import { adminLogout } from "../Store/Slice/authSlice";
 
 axios.interceptors.request.use((config: any) => {
 
@@ -46,8 +47,8 @@ axios.interceptors.response.use((response: AxiosResponse) => { return camelizeKe
                 }
                 return;
             case HttpStatusCode.Unauthorized:
-                // store.dispatch(adminLogout());
-                return;
+                store.dispatch(adminLogout());
+                return Promise.reject(error);
         }
 
         return Promise.reject(messages.SomethingWentWrong);

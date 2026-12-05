@@ -6,5 +6,6 @@ const router = Router();
 
 router.get("/getAllRoles", [verifyToken], RoleController.getAllRoles);
 router.post('/deleteRole/:id', [verifyToken],  RoleController.deleteRole);
+router.get("/getAllRoutes", [verifyToken], RoleController.getAllRoutes);
 
 export default router;

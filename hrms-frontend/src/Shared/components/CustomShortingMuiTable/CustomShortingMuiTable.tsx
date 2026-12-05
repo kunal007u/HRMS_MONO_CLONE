@@ -71,7 +71,7 @@ function EnhancedTableHead(props) {
     return (
         <TableHead className="table-head">
             <TableRow className="table-head-row">
-                {columns.map((column) => (
+                {columns.map((column:any) => (
                     <Tooltip key={column.id} title={column.id}>
                         <TableCell width={column?.width} className={`table-head-col ${column?.className}`} >
                             {column.sortable ? (

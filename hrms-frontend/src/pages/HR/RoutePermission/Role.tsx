@@ -8,21 +8,31 @@ import roleService from '../../../Services/role-service'
 import { DateUTCToLocalDateTimeString } from '../../../Utils/dateFormat'
 import messages from '../../../Shared/messages'
 import { toast } from 'react-toastify'
+import { useSelector } from 'react-redux'
+import type { IApplicationState } from '../../../Store/state/app-state'
+import { getModulePermission } from '../../../Utils/commanFunctions'
+import { Routing } from '../../../Routes/routing'
 
 const Role = () => {
   const navigate = useNavigate();
   const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
   const [deleteId, setDeleteId] = React.useState<number | string | undefined>();
 
+  const permissions = useSelector(
+    (state: IApplicationState) => state.UserData?.permissions
+  );
+
+  const permission = getModulePermission(
+    permissions ?? [],
+    Routing.Roles
+  );
 
   const queryClient = useQueryClient();
 
 
+  const handleAddClick = () => navigate(Routing.AddRole);
 
-  const handleAddClick = () => {
-    const PATH_PREFIX = import.meta.env.VITE_PATH_PREFIX;
-    navigate(`${PATH_PREFIX}/hr/roles/all-roles/route-permission/add`);
-  }
+  
   // *********** Delete Role **********
 
   const handleDelete = (row: any) => {
@@ -92,7 +102,7 @@ const Role = () => {
           isDeleteAction
           onEdit={handleEdit}
           onDelete={handleDelete}
-          // permission={permission || { canCreate: false, canRead: false, canUpdate: false, canDelete: false }}
+          permission={permission || { canCreate: false, canRead: false, canUpdate: false, canDelete: false }}
 
         />
       </Box>

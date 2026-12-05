@@ -58,12 +58,21 @@ const router = createBrowserRouter([
                             })),
                     },
                     {
-                        path: Routing.RoutePermission,
+                        path: Routing.Roles,
                         lazy: () =>
                             import("../pages/HR/RoutePermission/Role").then((module) => ({
                                 Component: module.default,
                             })),
-                    }
+                    },
+                    {
+                        path: Routing.AddRole,
+                        lazy: () =>
+                            import("../pages/HR/RoutePermission/RoutePermission").then(
+                                (module) => ({
+                                    Component: module.default,
+                                })
+                            ),
+                    },
                 ],
             
             }

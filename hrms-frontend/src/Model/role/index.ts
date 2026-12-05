@@ -21,7 +21,7 @@ export interface IRoleRouteModel {
     permissions?: IRoleRoutePermissionModel | undefined | null;
 }
 export interface IRoleRoutePermissionModel {
-    id?: 1;
+    id?: string;
     routeName?: string;
     canCreate?: boolean;
     canRead?: boolean;

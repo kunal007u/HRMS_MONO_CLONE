@@ -21,6 +21,7 @@ export const Routing = {
     Holidays:
         `${PATH_PREFIX}/employee/holidays`,
 
-    RoutePermission:
-        `${PATH_PREFIX}/hr/roles/all-roles`,
+    Roles: `${PATH_PREFIX}/hr/roles/all-roles`,
+
+    AddRole: `${PATH_PREFIX}/hr/roles/all-roles/route-permission/add-role`,
 };

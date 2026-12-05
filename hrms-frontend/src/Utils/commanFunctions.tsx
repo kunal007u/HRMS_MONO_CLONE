@@ -73,3 +73,22 @@ export const hasActiveRoute = (
         )
     );
 };
+
+export const getModulePermission = (routes: IPermissionRoute[], modulePath: string): IPermissionRoute | null => {
+    for (const route of routes) {
+        if (route.path === modulePath) {
+            return route;
+        }
+
+        const childPermission = getModulePermission(
+            route.childRoute,
+            modulePath
+        );
+
+        if (childPermission) {
+            return childPermission;
+        }
+    }
+
+    return null;
+};
