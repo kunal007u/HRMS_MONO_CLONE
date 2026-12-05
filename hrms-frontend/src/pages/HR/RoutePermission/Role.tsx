@@ -54,8 +54,7 @@ const Role = () => {
   // *********** Edit Role **********
 
   const handleEdit = (row: any) => {
-    const PATH_PREFIX = import.meta.env.VITE_PATH_PREFIX;
-    navigate(`${PATH_PREFIX}/hr/roles/all-roles/route-permission/${row.id}`);
+    navigate(Routing.EditRole.replace(':id', row?.id));
   }
 
   // *********** Admin || HR || Employee **********

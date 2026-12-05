@@ -24,4 +24,5 @@ export const Routing = {
     Roles: `${PATH_PREFIX}/hr/roles/all-roles`,
 
     AddRole: `${PATH_PREFIX}/hr/roles/all-roles/route-permission/add-role`,
+    EditRole: `${PATH_PREFIX}/hr/roles/all-roles/route-permission/:id`,
 };

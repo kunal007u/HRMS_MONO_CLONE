@@ -72,7 +72,17 @@ const router = createBrowserRouter([
                                     Component: module.default,
                                 })
                             ),
+                    },{
+                        path: Routing.EditRole,
+                        lazy: () =>
+                            import("../pages/HR/RoutePermission/RoutePermission").then(
+                                (module) => ({
+                                    Component: module.default,
+                                })
+                            ),
                     },
+                    {
+                    }
                 ],
             
             }

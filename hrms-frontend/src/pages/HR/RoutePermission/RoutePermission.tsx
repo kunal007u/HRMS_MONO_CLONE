@@ -13,7 +13,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Field, Formik } from "formik";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import type { IRoleModel } from "../../../Model/role";
@@ -35,6 +35,9 @@ const permissionColumns = [
 
 const RoutePermission = () => {
   const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
+  const isEditMode = Boolean(id);
+
   const queryClient = useQueryClient();
 
   // These are the logged-in user's permissions.
@@ -50,11 +53,7 @@ const RoutePermission = () => {
   const canCreate = permission?.canCreate === true;
 
   // These routes become the checkbox rows for the new role.
-  const {
-    data: routes,
-    isLoading,
-    isError,
-  } = useQuery({
+  const { data: routes, isLoading, isError, } = useQuery({
     queryKey: ["getAllRoutes"],
     queryFn: async () => {
       const response = await roleService.getAllRoutes();
@@ -66,22 +65,50 @@ const RoutePermission = () => {
 
       return data;
     },
-    enabled: canCreate,
+    enabled: canCreate, // Only fetch routes if the user has permission to create roles.
+  });
+
+  const { data: selectedRole, isLoading: isRoleLoading, isError: isRoleError, } = useQuery({
+    queryKey: ["getRole", id],
+    queryFn: async () => {
+      if (!id) {
+        throw new Error("Role ID is missing.");
+      }
+
+      const response = await roleService.getRolePermissionsByID(id);
+      const role = response?.data?.data;
+
+      if (!role) {
+        throw new Error("Unable to load role.");
+      }
+
+      return role;
+    },
+    enabled: isEditMode,
   });
 
   const initialValues: IRoleModel = {
-    name: "",
-    isActive: true,
-    permissions: (routes ?? []).map((route) => ({
-      routeId: route.id,
-      name: route.name,
-      canCreate: false,
-      canRead: false,
-      canUpdate: false,
-      canDelete: false,
-    })),
-  };
+    name: selectedRole?.name ?? "",
+    isActive: selectedRole?.isActive ?? true,
 
+    permissions: (routes ?? []).map((route:any) => {
+      const savedRoute = selectedRole?.routes?.find(
+        (item) => item.id === route.id
+      );
+
+      const savedPermission = savedRoute?.permissions;
+
+      return {
+        routeId: route.id,
+        name: route.name,
+        canCreate: savedPermission?.canCreate ?? false,
+        canRead: savedPermission?.canRead ?? false,
+        canUpdate: savedPermission?.canUpdate ?? false,
+        canDelete: savedPermission?.canDelete ?? false,
+      };
+    }),
+  };
+  
   const handleSubmit = async (values: IRoleModel) => {
     if (!canCreate) {
       toast.error("You do not have permission to create roles.");
@@ -126,12 +153,12 @@ const RoutePermission = () => {
     return <p>You do not have permission to create roles.</p>;
   }
 
-  if (isLoading) {
-    return <p>Loading routes...</p>;
+  if (isLoading || (isEditMode && isRoleLoading)) {
+    return <p>Loading form...</p>;
   }
 
-  if (isError) {
-    return <p>Unable to load routes. Please try again.</p>;
+  if (isError || (isEditMode && isRoleError)) {
+    return <p>Unable to load form. Please try again.</p>;
   }
 
   return (

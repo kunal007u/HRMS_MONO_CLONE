@@ -50,4 +50,9 @@ const Permissions = db.sequelize.define("permissions", {
 
 Permissions.belongsTo(Role, {foreignKey: "roleId"});
 Permissions.belongsTo(Route, {foreignKey: "routeId"});
+Role.belongsToMany(Route, {
+    through: Permissions,
+    foreignKey: "roleId",
+    otherKey: "routeId",
+});
 export default Permissions;

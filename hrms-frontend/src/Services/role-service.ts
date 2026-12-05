@@ -14,7 +14,7 @@ const deleteRole = async (roleId: number | string): Promise<AxiosResponse<ApiRes
     httpService.put<ApiResponseModel<boolean>>(`${endPointBaseURL}/deleteRole/${roleId}`);
 
 const getRolePermissionsByID = async (roleId: number | string): Promise<AxiosResponse<ApiResponseModel<IRoleModel>>> =>
-    httpService.get<ApiResponseModel<IRoleModel>>(`${endPointBaseURL}/getRole/${roleId}`);
+    httpService.get<ApiResponseModel<IRoleModel>>(`${endPointBaseURL}/getRoleById/${roleId}`);
 
 
 const createRole = async (requestBody: IRoleModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>

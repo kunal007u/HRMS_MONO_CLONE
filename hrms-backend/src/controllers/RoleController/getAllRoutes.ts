@@ -12,6 +12,7 @@ export const getAllRoutes = async(req: Request, res: Response) => {
             exclude: ["createdAt", "updatedAt"],
          },
       })
+
       return res.status(statusCodes.success).send(
          successResponseFunc({
             message: "Routes fetched successfully",
